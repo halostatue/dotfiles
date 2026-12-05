@@ -60,6 +60,6 @@ command! -range=% PRFormat FormatPR(<line1>, <line2>)
 
 command! EnableNeoformat call EnableNeoformat()
 command! DisableNeoformat call DisableNeoformat()
-command! PreparePR call DisableNeoFormat() | call FormatPR()
+command! PreparePR call DisableNeoformat() | call FormatPR()
 
 EnableNeoformat()

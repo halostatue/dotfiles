@@ -3,7 +3,15 @@
 
 # Never store PEM files in chezmoi.
 **/*.pem
+
 .config/zsh/modules/*/*.zwc
+.config/herdr
+.config/herdr-app
+.ecr
+.local/bin/docker-credential-ecr-rapdev
+.local/bin/hc
+.local/bin/herdr-app
+.local/bin/herdr-core
 
 # Exclude ~/Library/ by default, except for ~/Library/Application Support.
 {{ if $darwin -}}

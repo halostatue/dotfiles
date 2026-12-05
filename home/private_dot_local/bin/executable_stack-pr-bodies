@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+
+# Sets each pull request body in a branch stack to its branch's commit body
+# (`git log --format=%b`).
+#
+# Every branch in the stack must be exactly one commit on top of the one below it. The
+# script walks the commits from the base to the top branch, and each commit must be the
+# tip of exactly one local branch. Everything is checked before any pull request is
+# edited.
+#
+# Usage: stack-pr-bodies [-n] [-b BASE] [-r REMOTE] [TOP]
+#
+#   -n         dry run: print what would be set, edit nothing
+#   -b BASE    the branch the stack starts from (default: main)
+#   -r REMOTE  the remote the branches are pushed to (default: origin)
+#   TOP        the top branch of the stack (default: the current branch)
+
+set -euo pipefail
+
+base=main
+remote=origin
+dry_run=false
+
+usage() {
+  sed -n '2,/^$/s/^# \{0,1\}//p' "$0" >&2
+  exit 2
+}
+
+while getopts ":nb:r:h" opt; do
+  case "${opt}" in
+  n) dry_run=true ;;
+  b) base="${OPTARG}" ;;
+  r) remote="${OPTARG}" ;;
+  *) usage ;;
+  esac
+done
+
+shift $((OPTIND - 1))
+
+top="${1:-$(git symbolic-ref --quiet --short HEAD || true)}"
+
+if [[ -z "${top}" ]]; then
+  echo "error: HEAD is detached; name the top branch" >&2
+  exit 2
+fi
+
+# The per-branch pull request lookups hide gh's errors, so check access once, loudly.
+if ! gh auth status >/dev/null; then
+  echo "error: gh isn't authenticated" >&2
+  exit 1
+fi
+
+fail() {
+  echo "error: $*" >&2
+  failed=true
+}
+
+failed=false
+branches=()
+commits=()
+
+if ! git rev-parse --verify --quiet "refs/heads/${top}" >/dev/null; then
+  echo "error: ${top} isn't a local branch" >&2
+  exit 1
+fi
+
+# Oldest first. --first-parent keeps a merge from pulling in another history; a merge commit is
+# rejected below anyway.
+mapfile -t stack < <(git rev-list --reverse --first-parent "${base}..${top}")
+
+if [[ ${#stack[@]} -eq 0 ]]; then
+  echo "error: ${top} has no commits on top of ${base}" >&2
+  exit 1
+fi
+
+for sha in "${stack[@]}"; do
+  short="$(git rev-parse --short "${sha}")"
+  subject="$(git log -1 --format=%s "${sha}")"
+
+  parents="$(git rev-list --parents -n 1 "${sha}" | wc -w)"
+
+  if [[ "${parents}" -ne 2 ]]; then
+    fail "${short} (${subject}) is a merge commit"
+    continue
+  fi
+
+  mapfile -t tips < <(git for-each-ref --points-at "${sha}" --format='%(refname:short)' refs/heads/)
+
+  case ${#tips[@]} in
+  0)
+    fail "${short} (${subject}) isn't the tip of any branch; the branch above it has more than one commit"
+    continue
+    ;;
+  1) ;;
+  *)
+    fail "${short} (${subject}) is the tip of several branches: ${tips[*]}"
+    continue
+    ;;
+  esac
+
+  branch="${tips[0]}"
+
+  if [[ -z "$(git log -1 --format=%b "${sha}" | tr -d '[:space:]')" ]]; then
+    fail "${branch}: ${short} (${subject}) has no commit body"
+  fi
+
+  pushed="$(git rev-parse --verify --quiet "refs/remotes/${remote}/${branch}" || true)"
+
+  if [[ "${pushed}" != "${sha}" ]]; then
+    fail "${branch}: ${remote}/${branch} isn't at ${short}; push it first"
+  fi
+
+  if ! gh pr view "${branch}" --json number --jq .number >/dev/null 2>&1; then
+    fail "${branch}: no pull request"
+  fi
+
+  branches+=("${branch}")
+  commits+=("${sha}")
+done
+
+if [[ "${failed}" == true ]]; then
+  echo "No pull requests were edited." >&2
+  exit 1
+fi
+
+for i in "${!branches[@]}"; do
+  branch="${branches[i]}"
+  sha="${commits[i]}"
+  number="$(gh pr view "${branch}" --json number --jq .number)"
+
+  if [[ "${dry_run}" == true ]]; then
+    printf '=== #%s %s\n' "${number}" "${branch}"
+    git log -1 --format=%b "${sha}"
+  else
+    git log -1 --format=%b "${sha}" | gh pr edit "${branch}" --body-file -
+    printf 'Set #%s (%s)\n' "${number}" "${branch}"
+  fi
+done
