@@ -4,6 +4,7 @@
 # Used only when no project-level rumdl config is found.
 
 [global]
+respect-gitignore = true
 flavor = "gfm"
 line-length = 80
 extend-enable = [
