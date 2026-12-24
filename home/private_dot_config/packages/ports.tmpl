@@ -8,6 +8,8 @@
     | splitList "\n"
 -}}
 {{- range $port, $var := or (get $ports "install") (dict) -}}
+{{-   if and (kindIs "string" $var) (hasPrefix "+" $var | not) }}{{ $var = "" }}{{ end -}}
+{{-   if kindIs "map" $var }}{{ $var = get $var "variants" }}{{ end -}}
 {{-   $prefix := or (and (has $port $requested) "# ") "" -}}
 {{ printf "%sinstall %s %s" $prefix $port (or $var "") }}
 {{ end }}
@@ -15,7 +17,7 @@
 {{ range $select, $port := or (get $ports "select") (dict) -}}
 {{-   if has $port $requested -}}
 select --set {{ $select }} {{ $port }}
-{{    end }}
+{{    end -}}
 {{ end }}
 
 {{ range $port, $_ := or (get $ports "setunrequested") (dict) -}}

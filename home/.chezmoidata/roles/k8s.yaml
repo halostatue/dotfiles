@@ -14,7 +14,10 @@ defrole:
 
     ports:
       install:
-        dotenv-linter:
-        k9s:
-        kubie:
-        havener:
+        k9s: |
+          K9s provides a curses based terminal UI to interact with your Kubernetes
+          clusters.
+        kubie: |
+          kubie is an alternative to kubectx, kubens and the k on prompt modification
+          script.
+        havener: A swiss army knife for Kubernetes tasks

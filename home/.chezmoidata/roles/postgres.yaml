@@ -6,13 +6,11 @@ defrole:
   postgres:
     casks:
       beekeeper-studio: Cross platform SQL editor and database management app
-      # db-browser-for-sqlite: Browser for SQLite databases
       dbeaver-community: Universal database tool and SQL client
-      # pgadmin4: Administration and development platform for PostgreSQL
       postgres-app: App wrapper for Postgres
 
     ports:
       install:
-        postgresql18:
+        postgresql18: PostgreSQL is Object-Relational Database Management System
       select:
         postgresql: postgresql18

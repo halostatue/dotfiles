@@ -1,6 +1,0 @@
-gem "gem-browse"
-gem "license_finder"
-gem "standard"
-gem "standard-minitest"
-gem "standard-performance"
-gem "standard-thread_safety"

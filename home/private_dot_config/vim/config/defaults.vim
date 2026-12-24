@@ -116,12 +116,20 @@ g:neoformat_enabled_go = ['gofumpt', 'gofmt', 'gofumports', 'goimports']
 g:neoformat_enabled_javascript = ['biome']
 g:neoformat_enabled_javascriptreact = deepcopy(g:neoformat_enabled_javascript)
 g:neoformat_enabled_json = ['jq', 'denofmt']
-g:neoformat_enabled_markdown = ['denofmt', 'mdformat']
+g:neoformat_enabled_markdown = ['rumdl']
 g:neoformat_enabled_ruby = ['standard', 'rufo', 'rubocop']
 g:neoformat_enabled_typescript = ['biome']
 g:neoformat_enabled_typescriptreact = deepcopy(g:neoformat_enabled_typescript)
 g:neoformat_enabled_xhtml = ['tidy']
 g:neoformat_enabled_xml = ['tidy']
+
+# --stdin-filename lets rumdl find the project's .rumdl.toml; it exits 0 when
+# unfixable diagnostics remain, which -s keeps out of the buffer.
+g:neoformat_markdown_rumdl = {
+  exe: 'rumdl',
+  args: ['fmt', '-s', '--stdin-filename', '"%:p"', '-'],
+  stdin: 1,
+}
 
 g:neoformat_try_node_exe = 1 # Try a formatter in `node_modules/.bin`
 g:neoformat_only_msg_on_error = 1

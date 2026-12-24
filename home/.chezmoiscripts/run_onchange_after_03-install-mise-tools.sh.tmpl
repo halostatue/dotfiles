@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+# mise tools should be installed whenever the rendered mise configuration changes.
+#
+# Source: {{ includeTemplate "private_dot_config/mise/config.toml.tmpl" . | sha256sum }}
+
+readonly script_name=run_onchange_after_03-install-mise-tools.sh.tmpl
+readonly script_skip=03
+readonly lib_bash='{{ joinPath .chezmoi.workingTree "lib/lib.bash" }}'
+# shellcheck source=lib/lib.bash
+source "${lib_bash}"
+setup '03: Install mise Tools'
+
+if ! has mise; then
+  warn "mise is not installed"
+  exit 0
+fi
+
+cd "${HOME}" || exit 1
+
+if verbose; then
+  mise --yes install --verbose
+else
+  mise --yes --quiet install
+fi

@@ -60,103 +60,203 @@ defrole:
       source-code-pro:
       space-mono:
 
+    gh:
+      advanced-security/gh-codeql-scan:
+      advanced-security/gh-sbom:
+      andyfeller/gh-ssh-allowed-signers:
+      fchimpan/gh-slimify:
+      github/gh-actions-lock:
+      github/gh-codeql:
+      github/gh-stack:
+
+    mise:
+      base:
+        arbitre:
+        elixir:
+          version: 1.20.5-otp-29
+          postinstall: >-
+            mix do local.hex --force + local.rebar --force
+        erlang: "29.2"
+        gleam:
+        go: "1.27"
+        opentofu:
+        node:
+          version: "24"
+          postinstall: >
+            corepack enable
+        ruby:
+          version: "4.0"
+          postinstall: >
+            gem install gem-browse standard
+        rust: "1.99"
+        rumdl:
+        shellcheck:
+        shfmt:
+        usage:
+        vacuum:
+        vale:
+        zig: "0.17"
+
+      aqua:
+        kjanat/actionlint: "1.17"
+
+      cargo:
+        basalt-tui:
+        cargo-audit:
+        cargo-authors:
+        cargo-benchcmp:
+        cargo-binstall:
+        cargo-bump:
+        cargo-clone:
+        cargo-config:
+        # cargo-crates:
+        cargo-deny:
+        cargo-dist:
+        cargo-do:
+        cargo-edit:
+        cargo-expand:
+        cargo-info:
+        cargo-license:
+        cargo-lichking:
+        cargo-machete:
+        cargo-minimal-versions:
+        cargo-modules:
+        cargo-outdated:
+        cargo-pants:
+        cargo-readme:
+        cargo-release:
+        cargo-show:
+        cargo-sort:
+        cargo-update:
+        cargo-watch:
+        ffizer:
+        forgejo-cli:
+        knope:
+        mdfried: { default-features: false }
+        prr:
+        rbase64: { features: [cli] }
+        rusty-hook:
+        scm-diff-editor:
+        serie:
+        sleek:
+        srisum:
+        tidy-viewer:
+
+      github:
+        hay-kot/scaffold:
+        middlendian/llima-box:
+        KarnerTh/mermerd:
+
+      go:
+        golang.org/x/tools/gopls:
+
+      pypi:
+        remarshal:
+          description: Convert between CBOR, JSON, MessagePack, TOML, and YAML
+
     mas:
-      # 1440147259: AdGuard for Safari
       1569813296: 1Password for Safari
       497799835: Xcode
       6720708363: Obsidian Web Clipper
 
     ports:
       install:
-        1password-cli:
-        age:
-        ansifilter:
-        antiword:
-        atuin:
-        bash:
-        bat:
-        bat-extras:
-        cargo:
-        chezmoi:
-        csvlens:
-        csvtk:
-        ctpv:
-        deno:
-        difftastic:
-        dos2unix:
-        doxx:
-        dua-cli:
-        duf:
-        dust:
-        editorconfig-checker:
-        eza: +doc+git
-        fastmod:
-        fd:
-        fish: +docs
-        fswatch:
-        gawk:
-        gh:
-        git: +credential_osxkeychain+diff_highlight+doc+pcre+perl5_34
-        git-absorb:
-        git-branchless:
-        git-delta:
-        git-interactive-rebase-tool:
-        git-mediate:
-        git-tools:
-        git-who:
-        glow:
-        gmake:
-        go:
-        goawk:
-        gojq:
-        gum:
-        htmd-cli:
-        hurl:
-        hwatch:
-        hyperfine:
-        ijq:
-        jaq:
-        jnv:
-        jq:
-        jqfmt:
-        jqp:
-        jujutsu:
-        just:
-        lazygit:
-        lemmeknow:
-        lychee:
-        mani:
-        massren:
-        miller:
-        mise:
-        mmark:
-        moreutils: +doc
-        mpstats:
-        pam-reattach:
-        pv:
-        ripgrep: +pcre
-        shellcheck:
-        shellharden:
-        shfmt:
-        starship:
-        taplo:
-        tig: +doc
-        tokei:
-        tre-tree:
-        typos:
-        universal-ctags: +iconv+libxml2+link_to_ctags+manpages
-        uv:
-        zizmor:
-        zoxide:
+        1password-cli: Work with 1Password from the CLI
+        age: A simple, modern and secure encryption tool
+        ansifilter: Filters ANSI codes to remove or convert them
+        atuin: Magical shell history
+        bash: Bash is an sh-compatible shell
+        bat: A cat(1) clone with syntax highlighting and Git integration
+        bat-extras: Bash scripts that integrate bat with various command line tools
+        cargo: Cargo manages Rust projects
+        chezmoi: chezmoi helps you manage your personal configuration files
+        csvlens: Command line csv viewer
+        csvtk: A cross-platform, efficient and practical CSV/TSV toolkit in Golang
+        ctpv: ctpv is a file previewer utility for a terminal
+        difftastic: An experimental diff tool that compares files based on their syntax
+        dos2unix: Convert between DOS and Unix line endings
+        doxx: Expose the contents of .docx files without leaving your terminal
+        dua-cli: Disk Usage Analyzer
+        duf: A better 'df'
+        dust: du + rust = dust
+        editorconfig-checker: Verify .editorconfig
+        eza:
+          description: Modern 'ls'
+          variants: +git
+        fastmod: fastmod assists with large-scale codebase refactors
+        fd: fd is a simple, fast and user-friendly alternative to find
+        fish:
+          description: fish is a smart and user-friendly command line shell
+          variants: +docs
+        fswatch: A cross-platform file change monitor with multiple backends
+        gawk: GNU awk interpreter
+        gh: gh is GitHub on the command line
+        git:
+          description: Git distributed version control
+          variants: +credential_osxkeychain+diff_highlight+doc+pcre+perl5_34
+        git-absorb: git commit --fixup, but automatic
+        git-branchless: A suite of advanced tools for Git
+        git-delta: Delta provides language syntax-highlighting
+        git-interactive-rebase-tool: Interactive rebase sequence editor
+        git-mediate: Resolve merge conflicts automatically
+        git-tools: Assorted git-related scripts and tools
+        git-who: git-who tells you the people responsible for components in a codebase
+        gmake: GNU make
+        go: The Go programming language
+        goawk: Go AWK interpreter
+        gojq: Go jq interpreter
+        gum: A tool for glamorous shell scripts
+        htmd-cli: A turndown.js-inspired HTML to Markdown converter written in Rust
+        hwatch: Alternative watch command
+        hyperfine: Runtime monitor with statistical analysis
+        ijq: Interactive jq tool
+        jaq: Rust based implementation of jq
+        jnv: JSON navigator
+        jq: JSON data multitool
+        jqfmt: Like gofmt, but for jq
+        jqp: A TUI playground for jq using gojq
+        jujutsu: Jujutsu is a Git-compatible DVCS
+        just: just a command runner
+        lazygit: A simple terminal UI for git commands, written in Go
+        lemmeknow: Identify mysterious text
+        lychee: A fast link checker written in Rust
+        mani: mani manages multiple repositories
+        massren: Easily rename multiple files using your text editor
+        miller: Tools for working with name-indexed data like CSV, TSV, or tabular JSON
+        mise: mise is a front-end to your dev environment
+        mmark: Mmark is a powerful markdown processor written in Go
+        moreutils:
+          description: chronic, combine, errno, ifne, isutf8, sponge and more
+          variants: +doc
+        mpstats: MacPorts stats
+        pam-reattach: A PAM module to reattach the per-session bootstrap macOS namespace
+        pv: pv is a terminal-based tool for monitoring the progress of a pipeline
+        ripgrep:
+          description: ripgrep is a command line search tool
+          variants: +pcre
+        shellcheck: Check shell for correctness
+        shellharden: Ensure conformance with ShellCheck findings
+        shfmt: A shell script formatter
+        starship: Cross-shell prompt
+        tombi: TOML formatter, linter, and language server
+        tig:
+          description: A text interface to git repositories
+          variants: +doc
+        tokei: Tokei is a program that displays statistics about your code
+        tre-tree: A modern alternative tree command
+        typos: Typos finds and corrects spelling mistakes in source code
+        universal-ctags:
+          description: Modern ctags development
+          variants: +iconv+libxml2+link_to_ctags+manpages
+        uv: Python package and project manager written in Rust
+        zizmor: A static analysis tool for GitHub Actions
+        zoxide: History tracking cd
 
       setunrequested:
         direnv:
         ftgl:
         lima:
         libyaml:
-        openjdk11:
-        openjdk17:
-        openjdk21-temurin:
         rebels-in-the-sky:
         rlwrap:
         ruby-build:
@@ -190,9 +290,6 @@ defrole:
       patrickf1/colored_man_pages.fish:
       patrickf1/fzf.fish: v11.0
       mattmc3/magic-enter.fish:
-
-    uv:
-      remarshal: Convert between CBOR, JSON, MessagePack, TOML, and YAML
 
     cond:
       - if-stat: /Applications/Xcode.app

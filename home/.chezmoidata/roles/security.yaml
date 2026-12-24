@@ -9,10 +9,10 @@ defrole:
   security:
     ports:
       install:
-        certstrap:
-        cosign:
-        grype:
-        minisign:
-        mkcert:
-        step-cli:
-        trivy:
+        certstrap: A simple certificate manager written in Go
+        cosign: Container Signing, Verification and Storage in an OCI registry
+        grype: A vulnerability scanner for container images and filesystems
+        minisign: Sign files and verify digital signatures
+        mkcert: Make locally-trusted development certificates
+        step-cli: Work with your public key infrastructure (PKI)
+        trivy: Vulnerability Scanner for Containers, Suitable for CI

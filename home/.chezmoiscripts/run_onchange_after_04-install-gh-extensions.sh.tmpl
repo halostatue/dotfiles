@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# gh extensions should be installed whenever the rendered extension list changes. The
+# list comments out extensions that are already installed, so it also changes (and this
+# reruns harmlessly) after the first install.
+#
+# Source: {{ includeTemplate "private_dot_config/packages/executable_gh-extensions.tmpl" . | sha256sum }}
+
+readonly script_name=run_onchange_after_04-install-gh-extensions.sh.tmpl
+readonly script_skip=04
+readonly lib_bash='{{ joinPath .chezmoi.workingTree "lib/lib.bash" }}'
+# shellcheck source=lib/lib.bash
+source "${lib_bash}"
+setup '04: Install gh Extensions'
+
+if ! has gh; then
+  warn "gh is not installed"
+  exit 0
+fi
+
+readonly extensions="${HOME}/.config/packages/gh-extensions"
+
+if ! [[ -x "${extensions}" ]]; then
+  warn "${extensions} is missing"
+  exit 0
+fi
+
+if verbose; then
+  "${extensions}"
+else
+  "${extensions}" >/dev/null
+fi

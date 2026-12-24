@@ -6,10 +6,10 @@ defrole:
   graphics:
     ports:
       install:
-        oxipng:
-        oxdraw:
-        pngcrush:
-        viu:
+        oxipng: Multithreaded lossless PNG compression optimizer
+        oxdraw: Diagram as Code tool written in Rust with draggable editing
+        pngcrush: Optimizes PNG images
+        viu: View images from the terminal
 
     casks:
       pika: Colour picker for colours onscreen
@@ -22,10 +22,11 @@ defrole:
         mas:
           1289583905: Pixelmator Pro
 
-        uv:
-          # Export photos from Apple's macOS Photos app and query the Photos library
-          # database to access metadata about images.
-          osxphotos:
+        mise:
+          pypi:
+            osxphotos:
+              description: |
+                Export photos from Apple's macOS Photos app
 
 
 # vim: ft=yaml

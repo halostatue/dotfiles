@@ -5,12 +5,20 @@
 defrole:
   llm:
     casks:
-      kiro: Agent-centric IDE with spec-driven development
-      kiro-cli: AI-powered productivity tool for the command-line
+      rex-app: Terminal multiplexer with persistent sessions
 
     ports:
       install:
-        apfel:
-        auge:
-        translate:
+        apfel: The free AI already on your Mac
+        auge: On-macOS vision CLI
+        translate: Apple Translation from your terminal
 
+    cond:
+      - if-role: work
+        casks:
+          herdr-app: Agent multiplexer that lives in your terminal
+
+      - if-role: personal
+        casks:
+          kiro: Agent-centric IDE with spec-driven development
+          kiro-cli: AI-powered productivity tool for the command-line

@@ -6,7 +6,7 @@ defrole:
     #       a "private" port that I maintain at halostatue/ports.
     formulae:
       flarectl: CLI application for interacting with a Cloudflare account
-      git-graph: Command-line tool to show clear git graphs arranged for your branching model
+      git-graph: Show clear git graphs arranged for your branching model
       syft: CLI for generating a Software Bill of Materials from container images
 
     casks:
@@ -17,104 +17,61 @@ defrole:
 
     ports:
       install:
-        act:
-        actionlint:
-        cloc:
-        config-file-validator:
-        dotenv-linter:
-        entr:
-        faketty:
-        gore:
-        hcloud:
-        helix:
+        cloc: cloc counts source code lines
+        config-file-validator: A tool to validate various config file t ypes
+        dotenv-linter: Lightning-fast linter for .env files, written in Rust
+        entr: a utility for running arbitrary commands when files change
+        faketty: Wrapper to exec a command in a pty, even if redirecting the output
+        gore: Go REPL
+        hcloud: A command-line interface for Hetzner Cloud
+        helix: A post-modern text editor
         nushell:
+          description: Nu shell
+          variants: +formats+gstat+inc+query
         pinact:
-        pkgconfig:
-        prr:
-        q:
-        rust-script:
-        scc:
-        selene:
-        sqlite3:
-        timeout:
-        viddy:
-        watchexec:
-        # wrkflw:
-        xan:
+          description: Update workflow and composite action files to pin versions
+        pkgconfig: Retrieve information about installed libraries
+        prr: Mailing list style code reviews for GitHub
+        q: A tiny DNS client
+        rust-script: Run Rust files and expressions as scripts
+        scc: Succinct Code Counter
+        selene: A blazing-fast modern Lua linter written in Rust
+        sqlite3: SQLite3 is an SQL database engine in a C library
+        timeout: timeout executes a command and imposes an elapsed time limit
+        viddy: viddy is a modern watch command
+        watchexec: Runn the same commands over and over
+        xan: Process CSV files directly from the shell
 
-    uv:
-      # Quickly rewrite git repository history
-      git-filter-repo:
-      # Probably the sharpest git repository organizer & rebase/merge workflow
-      # automation tool you've ever seen
-      git-machete:
-      # Generate static HTML documentation from JSON schemas
-      json-schema-for-humans:
-      # command line jinja2 template (yet another j2cli)
-      kamidana:
-      # reuse is a tool for compliance with the REUSE recommendations.
-      reuse:
+    mise:
+      pypi:
+        adr-viewer: A visualisation tool for Architecture Decision Records
+        datasette: An open source multi-tool for exploring and publishing data
+        git-filter-repo:
+          description: Quickly rewrite git repository history
+        git-machete:
+          description: |
+            Probably the sharpest git repository organizer & rebase/merge workflow
+            automation tool you've ever seen
+        git-when-merged: Determine when a particular commit was merged into a git branch
+        jc: Converts the output of popular command-line tools and file-types to JSON
+        json-schema-for-humans:
+          description: Generate static HTML documentation from JSON schemas
+        kamidana:
+          description: command line jinja2 template (yet another j2cli)
+        reuse:
+          description: reuse is a tool for compliance with the REUSE recommendations
 
     vscode:
-      amazonwebservices.aws-toolkit-vscode:
-      arr.marksman:
-      biomejs.biome:
-      bpruitt-goddard.mermaid-markdown-syntax-highlighting:
-      castwide.solargraph:
       chrislajoie.vscode-modelines:
-      codezombiech.gitignore:
-      deltaxml.xslt-xpath:
-      denoland.vscode-deno:
-      docker.docker:
-      eamodio.gitlens:
       editorconfig.editorconfig:
-      eliverlara.andromeda:
-      elixir-tools.elixir-tools:
-      erlang-ls.erlang-ls:
-      extensiontotal.extensiontotal-vscode:
-      florinpatrascu.vscode-elixir-snippets:
-      foxundermoon.shell-format:
-      github.vscode-github-actions:
-      github.vscode-pull-request-github:
-      golang.go:
-      graphql.vscode-graphql:
-      graphql.vscode-graphql-syntax:
-      ianic.zig-language-extras:
-      jakebecker.elixir-ls:
-      jq-syntax-highlighting.jq-syntax-highlighting:
-      lexical-lsp.lexical:
-      mikestead.dotenv:
-      ms-azuretools.vscode-containers:
-      ms-azuretools.vscode-docker:
-      ms-python.debugpy:
-      ms-python.python:
-      ms-python.vscode-pylance:
-      ms-python.vscode-python-envs:
-      ms-vscode.cpptools:
-      pgourlain.erlang:
-      redhat.vscode-xml:
-      redhat.vscode-yaml:
-      rust-lang.rust-analyzer:
-      shopify.ruby-lsp:
-      skyapps.fish-vscode:
-      sztheory.hex-lens:
-      tamasfe.even-better-toml:
-      tekumara.typos-vscode:
-      testdouble.vscode-standard-ruby:
-      timonwong.shellcheck:
-      vadimcn.vscode-lldb:
-      vitest.explorer:
       vscodevim.vim:
-      webfreak.debug:
       xavbergeron.vim-leave-insertmode:
-      yzhang.markdown-all-in-one:
-      ziglang.vscode-zig:
 
     cond:
-      - if-port: openjdk17
+      - if-port: openjdk21
         ports:
           install:
-            pkl:
+            pkl: Pkl is an embeddable configuration language
 
       - if-role: personal
         mas:

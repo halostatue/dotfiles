@@ -6,9 +6,6 @@ defrole:
   macports:
     ports:
       install:
-        cargo2port:
-        dockhand:
-        go2port:
-        seaport:
+        dockhand: dockhand automates the mechanical part of maintaining a port
 
 # vim: ft=yaml

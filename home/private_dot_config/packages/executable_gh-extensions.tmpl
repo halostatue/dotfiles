@@ -1,8 +1,14 @@
-#!/bin/sh
+{{- if lookPath "gh" -}}
+{{- $installed := list -}}
+{{- range $_, $line := output "gh" "extensions" "ls" | trim | splitList "\n" }}{{ if $line -}}
+{{- $installed = append $installed (index (splitList "\t" $line) 1) }}
+{{- end }}{{ end -}}
+{{- $ext := get (includeTemplate "roles/selected" . | fromJson) "gh" -}}
+#!/usr/bin/env bash
 
-gh extension install advanced-security/gh-codeql-scan
-gh extension install advanced-security/gh-sbom
-gh extension install andyfeller/gh-ssh-allowed-signers
-gh extension install fchimpan/gh-slimify
-gh extension install github/gh-codeql
-gh extension install github/gh-stack
+{{ range $extension, $_ := or $ext (dict) -}}
+{{   $prefix := or (and (has $extension $installed) "# ") "" -}}
+{{ printf "%sgh extension install %s" $prefix $extension }}
+{{ end -}}
+{{/* vim: ft=bash */}}
+{{- end -}}

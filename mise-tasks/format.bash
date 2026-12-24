@@ -36,6 +36,6 @@ mapfile -t pythons < <(find_files py '^#!.*\bpython\d?' home/private_dot_pythonr
 
 ruff check --fix "${pythons[@]}"
 
-mapfile -t rubies < <(find_files rb '^#!.*ruby' lib/update.rb || true)
+mapfile -t rubies < <(find_files rb '^#!.*ruby' lib/reconcile.rb || true)
 
 standardrb --fix "${rubies[@]}"

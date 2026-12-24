@@ -5,21 +5,22 @@ defrole:
   docker:
     ports:
       install:
-        colima:
-        container-diff:
-        diffoscope:
-        dive:
-        docker:
-        docker-base-plugin:
-        docker-buildx-plugin:
-        docker-compose-plugin:
-        docker-credential-helper-osxkeychain:
-        docker-index-plugin:
-        lazydocker:
+        colima: Docker, containerd, and Kubernetes on macOS
+        container-diff: Analyze and compare container images
+        diffoscope: Understand what makes files or directories different
+        dive: A tool for exploring each layer in a Docker image
+        docker: Container command-line tools
+        docker-base-plugin: Experimental Docker CLI plugin to detect base images
+        docker-buildx-plugin: Docker BuildKit
+        docker-compose-plugin: Multi-container Docker application runner
+        docker-credential-helper-osxkeychain: Native Docker credentials store
+        docker-index-plugin: Docker CLI tool to create image SBOMs
+        lazydocker: Terminal UI for docker management
 
-    uv:
-      # dokter: The doctor for your Dockerfiles
-      dokter:
+    mise:
+      pypi:
+        dokter:
+          description: The doctor for your Dockerfiles
 
     cond:
       - if-role: aws

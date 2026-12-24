@@ -66,11 +66,10 @@ Library/
 
 .cache/
 
-# Ignore all ~/.cargo files except the three we manage
+# Ignore all ~/.cargo files except the two we manage
 .cargo/*
 !.cargo/env
 !.cargo/env.fish
-!.cargo/liner.toml
 
 .codemod/
 
@@ -176,31 +175,11 @@ Library/Application Support/lazygit/*
 # colima.
 .lima
 
-{{ if regexMatch "py3\\d+-awscli2 " (output "port" "echo" "active") }}
-.local/bin/aws
-.local/bin/aws-cli-session-manager
-.local/bin/aws_completer
-.local/bin/aws-rotate-iam-keys
-.local/bin/aws-running-instances
-{{ end }}
-
 .local/bin/*(kiro-cli-term)
 .local/bin/kiro-cli*
 .local/bin/mermaidtext
 
 .local/bin/trex
-
-{{ if lookPath "uv" -}}
-{{/* uv-managed files in ~/.local/bin */}}
-{{-   $uv := output "uv" "tool" "list" "--show-paths" }}
-{{-   range $line := splitList "\n" $uv }}
-{{-     if hasPrefix "- " $line }}
-{{       mustRegexReplaceAll "^- [^ ]+ [(](.+)[)]" $line "$1" |
-             trimPrefix $.chezmoi.homeDir |
-             trimPrefix "/" }}
-{{-     end }}
-{{-   end }}
-{{- end }}
 
 .local/share/*
 !.local/share/vim-lsp-settings
