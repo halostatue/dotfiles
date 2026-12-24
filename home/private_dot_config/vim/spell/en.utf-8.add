@@ -5,7 +5,9 @@ ActiveAdmin
 ActiveJob
 ActiveRecord
 ag
+AKP
 Aleo
+allowlist
 Ansible
 AppIdentity
 arity
@@ -30,6 +32,7 @@ blog
 builtins
 CAS
 chezmoi
+ciphertext
 CISO
 Clippy
 Clojure
@@ -94,6 +97,7 @@ FFI
 Fiant
 Figma
 filesystem
+FIPS
 frontends
 frontmatter
 GDPR
@@ -138,6 +142,7 @@ JSON
 JSONL
 Jurić
 justfile
+JW
 JWK
 JWKS
 JWT
@@ -161,6 +166,7 @@ language
 linters
 LiveChat
 LLM
+LMS
 localhost
 lockfile
 loopback
@@ -187,6 +193,7 @@ neurodiversity
 NFT
 nginx
 NIF
+NIST
 nix
 nondeterministic
 NOVAPAY
@@ -207,6 +214,7 @@ PCRE
 PEM
 PII
 pinact
+PKCS
 plaintext
 PnC
 PNG
@@ -217,10 +225,12 @@ pontil
 POSIX
 Postgres
 PostgreSQL
+PQC
 PRD
 Prisma
 Pritchard
 PRs
+PSPs
 Pysch
 quux
 Rakefile
@@ -237,6 +247,7 @@ REXX
 RFC3339
 ripgrep
 RPC
+RSASSA-PSS
 Rubocop
 Rubygems
 Rubyists
@@ -269,6 +280,7 @@ struct
 structs
 stylesheet
 submodules
+Sumsub
 SVG
 syscall
 TBD
@@ -307,6 +319,7 @@ wei
 whitespace
 worktree
 WSDL
+XMSS
 XSD
 XSL
 YAML

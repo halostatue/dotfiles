@@ -1,0 +1,21 @@
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "paths" (list "**/*.md")) `</template>
+
+# Markdown
+
+- Lint with `rumdl check`, format with `rumdl fmt`; pass no style flags so the
+  local `.rumdl.toml` or my global config applies. Never `prettier` or
+  `deno fmt`.
+
+- No line or table row over 100 characters. A table with prose in its cells
+  becomes a bold-term list (`- **Term**: text`) or grouped lists.
+
+- Consecutive lines that must stay separate (`**For:**` / `**Commit:**`
+  headers) end with `\`, not a list.
+
+- Edit documents by hand: grep at most to find targets, then Read and Edit
+  each spot. They're too important for scripting.
+
+<template>`- end -`</template>

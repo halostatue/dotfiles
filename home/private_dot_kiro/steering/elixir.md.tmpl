@@ -1,0 +1,69 @@
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "paths" (list "**/*.{ex,exs}" "**/mix.lock")) `</template>
+
+# Elixir
+
+## Elixir Conventions
+
+### Code Style
+
+- Use `mix format` with Quokka plugin for consistent formatting
+- Follow Elixir naming conventions: `snake_case` for functions/variables,
+  `PascalCase` for modules
+- Use `@moduledoc` and `@doc` for all public modules and functions
+- Prefer pattern matching over conditional logic where appropriate
+- Use `with` statements for complex error handling chains
+- `mix.exs` deps: prod deps first (optional ones included), then dev/test
+  deps, each group sorted alphabetically. Never sort across groups.
+- In a library, a dependency its own code references must be `optional: true`,
+  never `only: [:dev, :test]`, even when the library needs it only for its
+  tests (e.g. `plug`): a test-only dep is absent from the consumer's prod
+  build and the referencing code breaks. Guard uses with
+  `Code.ensure_loaded?`. `only: [:dev, :test]` is for tooling (credo,
+  `ex_doc`).
+- Cite dependency versions from the consumer's `mix.lock`, not a `deps/`
+  checkout, which may be stale.
+- Check compile warnings with `mix test --warnings-as-errors`, not a separate
+  `MIX_ENV=test mix compile`.
+
+### Module Organization
+
+- Main module: `TableauSocialExtension` (entry point)
+- Core modules under `TableauSocialExtension.*`:
+  - `Config` - configuration handling
+  - `Platform` - platform-specific handlers
+  - `SocialBlock` - `<dl social-block>` processing
+  - `SocialLink` - `<a social-{platform}>` processing
+  - `Html` - HTML manipulation utilities
+  - `ErrorDisplay` - development error rendering
+- Module layout: every public `def` and `defmacro` first, then every `defp`;
+  never interleave a helper after the function that uses it. In tests, helpers
+  go after every `describe` and `test` (a `defp` inside a `describe` goes at
+  the end of that block).
+- No one-line `if` (`if c, do: a, else: b`, `if(c, do: …)`) and no paren
+  `raise(…)`. Use the block form or function-head pattern matching.
+
+### Testing Standards
+
+- All public functions require ExUnit tests
+- Test files mirror lib structure: `test/{module}_test.exs`
+- Use descriptive test names with `describe` blocks
+- Platform-specific tests go in `test/platform/`
+- Support modules in `test/support/`
+
+### Dependencies
+
+- Dev/Test: Credo (linting), Dialyxir (type checking), ExCoveralls (coverage),
+  ExDoc (docs), Quokka (formatting)
+- New dependencies require discussion and justification
+
+### Error Handling
+
+- Development mode: Visual error display in browser
+- Production mode: Silent failure with logging
+- Use structured error types, not generic exceptions
+- Provide helpful error messages with context
+
+<template>`- end -`</template>

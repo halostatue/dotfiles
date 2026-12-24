@@ -1,6 +1,7 @@
----
-inclusion: always
----
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "inclusion" "always") `</template>
 
 # Debugging User Code - Critical Rules
 
@@ -17,7 +18,8 @@ similar debugging requests:
 
 ## REQUIRED Actions
 
-1. **READ** the actual current code (use fs_read or grep to see what they wrote)
+1. **READ** the actual current code (use `fs_read` or grep to see what they
+   wrote)
 2. **ANALYZE** the error messages carefully - read the full stack trace
 3. **REPORT** what you observe in this order:
    - What the error message says
@@ -34,7 +36,7 @@ similar debugging requests:
 
 Use this structure:
 
-```
+```text
 The error is: [exact error message]
 
 The code is doing: [what you observe in the actual code]
@@ -53,7 +55,8 @@ I can fix this by [specific change]. Want me to do that?
 - The user has 40+ years of professional development experience
 - If they made a change, **assume it's intentional** until proven otherwise
 - Your job is to help **debug**, not to "fix" their design decisions
-- They can implement fixes faster than you can if you just identify the problem
+- They can implement fixes faster than you can if you just identify the
+  problem
 - Reverting their intentional changes wastes everyone's time
 
 ## When You're Wrong
@@ -64,3 +67,5 @@ If the user says "NO" or "STOP" or corrects you:
 - Acknowledge the correction
 - Ask what they want you to look at instead
 - Do not defend or explain your previous approach
+
+<template>`- end -`</template>

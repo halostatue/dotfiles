@@ -1,6 +1,7 @@
----
-inclusion: always
----
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "inclusion" "always") `</template>
 
 # LLM Contribution Policy
 
@@ -21,3 +22,5 @@ You MAY only:
 
 Respond: "This project doesn't accept LLM-generated contributions. I can only
 read and explain code."
+
+<template>`- end -`</template>

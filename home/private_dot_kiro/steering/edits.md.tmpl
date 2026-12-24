@@ -1,0 +1,11 @@
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "inclusion" "always") `</template>
+
+# Editing files
+
+- Edit files only with the editor tool. Never use `sed`, `awk`, Python, or
+  other scripts to change file contents.
+- Strip ANSI escape codes from command output with `ansifilter`, not `sed`.
+<template>`- end -`</template>

@@ -1,6 +1,7 @@
----
-inclusion: always
----
+<!-- chezmoi:template:left-delimiter="<template>`" right-delimiter="`</template>" -->
+<template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
+<template>`- if or $apps.kiro $apps.kiro_cli -`</template>
+<template>`- includeTemplate "frontmatter" (dict "inclusion" "always") `</template>
 
 # Workflow Discipline
 
@@ -20,8 +21,8 @@ When in CONSULT mode:
 - Include one-line trade-off for each
 - End with: "Which approach do you prefer?"
 - **DO NOT** start implementing until user picks
-- Suggesting an alternate approach is not selection unless the wording is clear
-  (something like "Do X instead").
+- Suggesting an alternate approach is not selection unless the wording is
+  clear (something like "Do X instead").
 
 ## Investigation Mode Rules
 
@@ -31,3 +32,5 @@ When in INVESTIGATE mode:
 - State what you think the issue is
 - Ask: "Want me to fix it, or investigate further?"
 - **DO NOT** assume investigation means implementation
+
+<template>`- end -`</template>
