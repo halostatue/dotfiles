@@ -163,9 +163,16 @@ Library/Application Support/lazygit/*
 .k8slens/
 
 .kiro/*
+!.kiro/settings
+.kiro/settings/*
+!.kiro/settings/cli.json
+!.kiro/settings/mcp.json
+!.kiro/settings/permissions.yaml
 !.kiro/steering
 !.kiro/steering/*
 
+.agents/
+.xmlresolver.org/
 
 .kube/
 

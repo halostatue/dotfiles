@@ -1,0 +1,30 @@
+{
+  "autocomplete.disable": true,
+  "autocomplete.immediatelyExecuteAfterSpace": false,
+  "autocomplete.immediatelyRunGitAliases": false,
+  "autocomplete.insertSpaceAutomatically": false,
+  "autocomplete.onlyShowOnTab": false,
+  "autocomplete.scrollWrapAround": false,
+  "chat.enableCheckpoint": true,
+  "chat.enableContextUsageIndicator": true,
+  "chat.enableNotifications": "ture",
+  "chat.enableTangentMode": true,
+  "chat.enableThinking": false,
+  "chat.enableTodoList": true,
+  "codeWhisperer.shareCodeWhispererContentWithAWS": false,
+  "inline.enabled": false,
+  "integrations.hyper.disabled": true,
+  "mcp.loadedBefore": true,
+  "telemetry.enabled": false,
+  "chat.defaultModel": "auto",
+  "chat.modelDefaults": {
+    "claude-opus-5.5": {
+      "output_config": {
+        "effort": "high"
+      }
+    }
+  },
+  "chat.agentEngine": "v3",
+  "chat.enableAutoAgentUpgrade": true,
+  "chat.sessionDashboard.indexResponses": true
+}

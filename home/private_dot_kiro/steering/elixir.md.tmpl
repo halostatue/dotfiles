@@ -2,12 +2,9 @@
 <template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
 <template>`- if or $apps.kiro $apps.kiro_cli -`</template>
 <template>`- includeTemplate "frontmatter" (dict "paths" (list "**/*.{ex,exs}" "**/mix.lock")) `</template>
+# Elixir Conventions
 
-# Elixir
-
-## Elixir Conventions
-
-### Code Style
+## Code Style
 
 - Use `mix format` with Quokka plugin for consistent formatting
 - Follow Elixir naming conventions: `snake_case` for functions/variables,
@@ -28,7 +25,7 @@
 - Check compile warnings with `mix test --warnings-as-errors`, not a separate
   `MIX_ENV=test mix compile`.
 
-### Module Organization
+## Module Organization
 
 - Main module: `TableauSocialExtension` (entry point)
 - Core modules under `TableauSocialExtension.*`:
@@ -45,7 +42,7 @@
 - No one-line `if` (`if c, do: a, else: b`, `if(c, do: …)`) and no paren
   `raise(…)`. Use the block form or function-head pattern matching.
 
-### Testing Standards
+## Testing Standards
 
 - All public functions require ExUnit tests
 - Test files mirror lib structure: `test/{module}_test.exs`
@@ -53,13 +50,13 @@
 - Platform-specific tests go in `test/platform/`
 - Support modules in `test/support/`
 
-### Dependencies
+## Dependencies
 
 - Dev/Test: Credo (linting), Dialyxir (type checking), ExCoveralls (coverage),
   ExDoc (docs), Quokka (formatting)
 - New dependencies require discussion and justification
 
-### Error Handling
+## Error Handling
 
 - Development mode: Visual error display in browser
 - Production mode: Silent failure with logging

@@ -2,7 +2,6 @@
 <template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
 <template>`- if or $apps.kiro $apps.kiro_cli -`</template>
 <template>`- includeTemplate "frontmatter" (dict "inclusion" "always") `</template>
-
 # Shell (fish)
 
 - The user's default shell is fish. Single-quote any pattern containing `$`;

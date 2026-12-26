@@ -2,7 +2,6 @@
 <template>`- $apps := includeTemplate "apps" . | fromJson -`</template>
 <template>`- if or $apps.kiro $apps.kiro_cli -`</template>
 <template>`- includeTemplate "frontmatter" (dict "paths" (list "**/*.md")) `</template>
-
 # Markdown
 
 - Lint with `rumdl check`, format with `rumdl fmt`; pass no style flags so the

@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "fetch",
+        "fetch"
+      ]
+    },
+    "playwright-firefox": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--browser=firefox"
+      ],
+      "env": {},
+      "disabled": true,
+      "autoApprove": [
+        "browser_navigate"
+      ]
+    },
+    "playwright-webkit": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--browser=webkit"
+      ],
+      "env": {},
+      "disabled": true,
+      "autoApprove": [
+        "browser_navigate"
+      ]
+    }
+  }
+}

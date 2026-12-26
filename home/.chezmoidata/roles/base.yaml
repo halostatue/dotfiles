@@ -88,13 +88,14 @@ defrole:
           version: "4.0"
           postinstall: >
             gem install gem-browse standard
-        rust: "1.99"
+        rust: "1.100"
         rumdl:
         shellcheck:
         shfmt:
         usage:
         vacuum:
         vale:
+        yq: "4.55"
         zig: "0.17"
 
       aqua:

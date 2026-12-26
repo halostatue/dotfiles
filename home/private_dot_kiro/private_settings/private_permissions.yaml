@@ -1,0 +1,71 @@
+rules:
+  - capability: shell
+    effect: allow
+    match:
+      - ansifilter
+      - bundle exec rake test
+      - cargo clippy *
+      - cat
+      - echo *
+      - gh pr list *
+      - gh pr view *
+      - git branch --show-current
+      - git diff *
+      - git fetch *
+      - git log *
+      - git show *
+      - gleam build *
+      - gleam format *
+      - gleam run -m glinter *
+      - gleam test *
+      - go build *
+      - go list *
+      - go mod tidy
+      - go test *
+      - go vet *
+      - grep *
+      - head *
+      - ls *
+      - mise run *
+      - mix build
+      - mix compile*
+      - mix coveralls*
+      - mix credo *
+      - mix deps.*
+      - mix dialyzer*
+      - mix docs
+      - mix format *
+      - mix pagefind *
+      - mix tableau.*
+      - mix test *
+      - mix usage_rules.validate *
+      - rake test
+      - rumdl check *
+      - rumdl fmt *
+      - tail *
+      - test -e .no-llm
+      - uniq *
+      - wc *
+      - web *
+
+    exclude:
+      - mise trust*
+
+  - capability: shell
+    effect: deny
+    match:
+      - mise trust*
+      - sed *
+
+  - capability: mcp
+    effect: allow
+    match:
+      - fetch/fetch
+
+  - capability: web_fetch
+    effect: allow
+    match:
+      - '*.hexdocs.pm'
+
+  - capability: web_search
+    effect: allow

@@ -29,11 +29,13 @@ Bitwarden
 blockchain
 blockchains
 blog
+BOM
 builtins
 CAS
 chezmoi
 ciphertext
 CISO
+clanker
 Clippy
 Clojure
 CNAME
@@ -179,6 +181,7 @@ MIME
 minitar
 minitar-cli
 Minitest
+mise
 mixins
 mnemonist
 modeline

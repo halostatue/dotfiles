@@ -34,6 +34,7 @@ experimental = true
 idiomatic_version_file = false
 legacy_version_file = false
 paranoid = {{ not $work | toToml }}
+cargo.binstall_native = true
 
 {{ dict "env" $env | toToml }}
 

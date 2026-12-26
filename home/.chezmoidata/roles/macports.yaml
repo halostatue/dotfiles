@@ -7,5 +7,6 @@ defrole:
     ports:
       install:
         dockhand: dockhand automates the mechanical part of maintaining a port
+        cargo2port: A tool for generating cargo.crates option from Cargo.lock
 
 # vim: ft=yaml
